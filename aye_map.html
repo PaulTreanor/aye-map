@@ -2,137 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usage of "Aye" for "Yes" in Ireland</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background: #f5f5f5;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            color: #666;
-            margin-bottom: 20px;
-        }
-        .container {
-            display: flex;
-            gap: 30px;
-            align-items: flex-start;
-        }
-        .map-container {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .map-container svg {
-            max-width: 500px;
-            height: auto;
-        }
-        .legend {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .legend h3 {
-            margin-top: 0;
-            color: #333;
-        }
-        .legend-item {
-            display: flex;
-            align-items: center;
-            margin: 10px 0;
-        }
-        .legend-color {
-            width: 24px;
-            height: 24px;
-            margin-right: 10px;
-            border: 1px solid #333;
-            border-radius: 3px;
-        }
-        .yes { background: #2ecc71; }
-        .no { background: #e74c3c; }
-        .mixed { background: #f1c40f; }
-        .no-response { background: #ecf0f1; }
-    </style>
+    <title>Aye Map SVG</title>
 </head>
 <body>
-    <h1>Usage of "Aye" for "Yes"</h1>
-    <p class="subtitle">Based on r/ireland Reddit Thread</p>
-
-    <div class="container">
-        <div class="map-container" id="map"></div>
-
-        <div class="legend">
-            <h3>Legend</h3>
-            <div class="legend-item">
-                <div class="legend-color yes"></div>
-                <span>Uses "Aye"</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-color no"></div>
-                <span>Doesn't use "Aye"</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-color mixed"></div>
-                <span>Mixed responses</span>
-            </div>
-            <div class="legend-item">
-                <div class="legend-color no-response"></div>
-                <span>No data</span>
-            </div>
-        </div>
-    </div>
+    <div id="output"></div>
 
     <script>
-        // Data from Reddit thread
-        const ayeData = {
-            'Antrim': 'Aye',
-            'Armagh': 'Aye',
-            'Carlow': 'No Response',
-            'Cavan': 'Aye',
-            'Clare': 'Mixed',
-            'Cork': 'Mixed',
-            'Donegal': 'Aye',
-            'Down': 'Aye',
-            'Dublin': 'Mixed',
-            'Fermanagh': 'Aye',
-            'Galway': 'Mixed',
-            'Kerry': 'No',
-            'Kildare': 'No Response',
-            'Kilkenny': 'No Response',
-            'Laois': 'No',
-            'Leitrim': 'No Response',
-            'Limerick': 'No',
-            'Londonderry': 'Aye',
-            'Derry': 'Aye',
-            'Longford': 'Mixed',
-            'Louth': 'Mixed',
-            'Mayo': 'Mixed',
-            'Meath': 'No Response',
-            'Monaghan': 'Aye',
-            'Offaly': 'No Response',
-            'Roscommon': 'Mixed',
-            'Sligo': 'Aye',
-            'Tipperary': 'No',
-            'Tyrone': 'Aye',
-            'Waterford': 'No Response',
-            'Westmeath': 'No',
-            'Wexford': 'No',
-            'Wicklow': 'Aye',
-            'Scotland': 'Aye'
-        };
-
-        // Color mapping
         const colors = {
             'Aye': '#2ecc71',
             'No': '#e74c3c',
@@ -140,76 +15,157 @@
             'No Response': '#ecf0f1'
         };
 
-        // Load and process SVG
-        fetch('ireland.svg')
-            .then(response => response.text())
-            .then(svgText => {
-                document.getElementById('map').innerHTML = svgText;
-                const svg = document.querySelector('#map svg');
+        const idToCounty = {
+            'polygon45803': 'Antrim',
+            'polygon45982': 'Scotland',
+            'polygon45978': 'Scotland',
+            'polygon231': 'Scotland',
+            'polygon45984': 'Scotland',
+            'polygon45970': 'Scotland',
+            'polygon45980': 'Scotland',
+            'polygon44271': 'Limerick',
+            'polygon539': 'Limerick',
+            'polygon44117': 'Waterford',
+            'polygon519': 'Waterford',
+            'polygon44003': 'Wexford',
+            'polygon44105': 'Kilkenny',
+            'polygon44071': 'Carlow',
+            'polygon44125': 'Offaly',
+            'polygon44057': 'Kilkenny',
+            'polyline45669': 'Mayo',
+            'polygon45643': 'Mayo',
+            'polygon45277': 'Mayo',
+            'polygon397': 'Mayo',
+            'polygon409': 'Mayo',
+            'polygon45757': 'Mayo',
+            'polygon391': 'Mayo',
+            'polygon55': 'Mayo',
+            'polygon45805': 'Down',
+            'polygon45761': 'Galway',
+            'polygon45765': 'Galway',
+            'polygon451': 'Galway',
+            'polygon435': 'Galway',
+            'polygon45767': 'Galway',
+            'polygon449': 'Galway',
+            'polygon439': 'Galway',
+            'polygon44617': 'Galway',
+            'polygon433': 'Galway',
+            'polygon417': 'Galway',
+            'polygon419': 'Galway',
+            'polygon469': 'Kerry',
+            'polygon477': 'Kerry',
+            'polygon475': 'Kerry',
+            'polygon45779': 'Kerry',
+            'polygon471': 'Kerry',
+            'path5131': 'Kerry',
+            'polygon45513': 'Cork',
+            'path5127': 'Cork',
+            'polygon45785': 'Cork',
+            'polygon503': 'Cork',
+            'polygon45787': 'Cork',
+            'polygon45791': 'Dublin',
+            'polygon523': 'Dublin',
+            'polygon467': 'Clare',
+            'path44215': 'Fermanagh',
+            'polygon44327': 'Donegal',
+            'polygon45631': 'Donegal',
+            'polygon45639': 'Donegal',
+            'polygon45637': 'Donegal',
+            'polygon45635': 'Donegal'
+        };
+
+        Promise.all([
+            fetch('ireland.svg').then(r => r.text()),
+            fetch('aye_data.json').then(r => r.json())
+        ]).then(([svgText, ayeData]) => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(svgText, 'image/svg+xml');
+                const svg = doc.querySelector('svg');
+
+                // Embed Google Font
+                const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+                const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+                style.textContent = `@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap');`;
+                defs.appendChild(style);
+                svg.insertBefore(defs, svg.firstChild);
+
+                // Add title over ocean at top
+                const title = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                title.setAttribute('x', '280');
+                title.setAttribute('y', '170');
+                title.setAttribute('text-anchor', 'middle');
+                title.setAttribute('font-family', 'Work Sans, sans-serif');
+                title.setAttribute('font-size', '45');
+                title.setAttribute('font-weight', 'bold');
+                title.setAttribute('fill', '#333');
+                title.textContent = 'Usage of "Aye"';
+                svg.appendChild(title);
+
+                const title2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                title2.setAttribute('x', '280');
+                title2.setAttribute('y', '220');
+                title2.setAttribute('text-anchor', 'middle');
+                title2.setAttribute('font-family', 'Work Sans, sans-serif');
+                title2.setAttribute('font-size', '45');
+                title2.setAttribute('font-weight', 'bold');
+                title2.setAttribute('fill', '#333');
+                title2.textContent = 'for "Yes" in Ireland';
+                svg.appendChild(title2);
+
+                // Add legend at bottom right over ocean
+                const legendItems = [
+                    { label: 'Uses "Aye"', color: '#2ecc71' },
+                    { label: 'Doesn\'t use "Aye"', color: '#e74c3c' },
+                    { label: 'Mixed responses', color: '#f1c40f' },
+                    { label: 'No data', color: '#ecf0f1' }
+                ];
+
+                const legendGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                legendGroup.setAttribute('id', 'legend');
+
+                const legendX = 1100;
+                const legendStartY = 1500;
+                const rowHeight = 70;
+
+                legendItems.forEach((item, i) => {
+                    const y = legendStartY + i * rowHeight;
+
+                    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    rect.setAttribute('x', legendX);
+                    rect.setAttribute('y', y);
+                    rect.setAttribute('width', '44');
+                    rect.setAttribute('height', '44');
+                    rect.setAttribute('fill', item.color);
+                    rect.setAttribute('stroke', '#333');
+                    rect.setAttribute('stroke-width', '1.5');
+                    legendGroup.appendChild(rect);
+
+                    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    text.setAttribute('x', legendX + 56);
+                    text.setAttribute('y', y + 32);
+                    text.setAttribute('font-family', 'Work Sans, sans-serif');
+                    text.setAttribute('font-size', '32');
+                    text.setAttribute('fill', '#333');
+                    text.textContent = item.label;
+                    legendGroup.appendChild(text);
+                });
+
+                svg.appendChild(legendGroup);
+
+                // Add credit line at bottom
+                const credit = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                credit.setAttribute('x', '724.9');
+                credit.setAttribute('y', '1790');
+                credit.setAttribute('text-anchor', 'middle');
+                credit.setAttribute('font-family', 'Work Sans, sans-serif');
+                credit.setAttribute('font-size', '22');
+                credit.setAttribute('fill', '#666');
+                credit.textContent = 'Based on responses from r/ireland (2026). Map by Paul Treanor.';
+                svg.appendChild(credit);
 
                 const coloredPaths = new Set();
 
-                // Manual ID mappings for counties without titles
-                const idToCounty = {
-                    'polygon45803': 'Antrim',
-                    'polygon45982': 'Scotland',
-                    'polygon45978': 'Scotland',
-                    'polygon231': 'Scotland',
-                    'polygon45984': 'Scotland',
-                    'polygon45970': 'Scotland',
-                    'polygon45980': 'Scotland',
-                    'polygon44271': 'Limerick',
-                    'polygon539': 'Limerick',
-                    'polygon44117': 'Waterford',
-                    'polygon519': 'Waterford',
-                    'polygon44003': 'Wexford',
-                    'polygon44105': 'Kilkenny',
-                    'polygon44071': 'Carlow',
-                    'polygon44125': 'Offaly',
-                    'polygon44057': 'Kilkenny',
-                    'polyline45669': 'Mayo',
-                    'polygon45643': 'Mayo',
-                    'polygon45277': 'Mayo',
-                    'polygon397': 'Mayo',
-                    'polygon409': 'Mayo',
-                    'polygon45757': 'Mayo',
-                    'polygon391': 'Mayo',
-                    'polygon55': 'Mayo',
-                    'polygon45805': 'Down',
-                    'polygon45761': 'Galway',
-                    'polygon45765': 'Galway',
-                    'polygon451': 'Galway',
-                    'polygon435': 'Galway',
-                    'polygon45767': 'Galway',
-                    'polygon449': 'Galway',
-                    'polygon439': 'Galway',
-                    'polygon44617': 'Galway',
-                    'polygon433': 'Galway',
-                    'polygon417': 'Galway',
-                    'polygon419': 'Galway',
-                    'polygon469': 'Kerry',
-                    'polygon477': 'Kerry',
-                    'polygon475': 'Kerry',
-                    'polygon45779': 'Kerry',
-                    'polygon471': 'Kerry',
-                    'path5131': 'Kerry',
-                    'polygon45513': 'Cork',
-                    'path5127': 'Cork',
-                    'polygon45785': 'Cork',
-                    'polygon503': 'Cork',
-                    'polygon45787': 'Cork',
-                    'polygon45791': 'Dublin',
-                    'polygon523': 'Dublin',
-                    'polygon467': 'Clare',
-                    'path44215': 'Fermanagh',
-                    'polygon44327': 'Donegal',
-                    'polygon45631': 'Donegal',
-                    'polygon45639': 'Donegal',
-                    'polygon45637': 'Donegal',
-                    'polygon45635': 'Donegal'
-                };
-
-                // Color elements by ID mapping first
+                // Color by ID
                 for (const [id, county] of Object.entries(idToCounty)) {
                     const el = svg.querySelector(`#${id}`);
                     if (el && ayeData[county]) {
@@ -220,77 +176,25 @@
                     }
                 }
 
-                // Process all paths with titles
+                // Color paths with titles
                 svg.querySelectorAll('path').forEach(path => {
-                    const title = path.querySelector('title');
-                    if (title) {
-                        const titleText = title.textContent;
-                        // Extract county name from title like "County Cork" or "County Dublin (mainland)"
+                    const titleEl = path.querySelector('title');
+                    if (titleEl) {
+                        const titleText = titleEl.textContent;
                         let countyName = titleText
                             .replace('County ', '')
                             .replace(' (mainland)', '')
                             .replace(' coast', '')
                             .trim();
 
-                        // Check if we have data for this county
                         if (ayeData[countyName]) {
-                            const response = ayeData[countyName];
-                            path.style.fill = colors[response];
+                            path.style.fill = colors[ayeData[countyName]];
                             path.style.stroke = '#333';
                             path.style.strokeWidth = '0.5';
                             coloredPaths.add(path);
                         }
-                    }
-                });
 
-                // For counties without titles, find text labels and color nearby paths
-                svg.querySelectorAll('text').forEach(text => {
-                    const countyName = text.textContent.trim();
-                    if (ayeData[countyName] && !coloredPaths.has(countyName)) {
-                        // Get text position from transform matrix
-                        const transform = text.getAttribute('transform');
-                        const match = transform?.match(/matrix\([^)]*\s+([\d.]+)\s+([\d.]+)\)/);
-                        if (match) {
-                            const textX = parseFloat(match[1]);
-                            const textY = parseFloat(match[2]);
-
-                            // Find the path that contains this text position
-                            let closestPath = null;
-                            let closestDist = Infinity;
-
-                            svg.querySelectorAll('path').forEach(path => {
-                                if (coloredPaths.has(path)) return;
-
-                                const bbox = path.getBBox();
-                                // Check if text is inside or near this path's bounding box
-                                if (textX >= bbox.x - 50 && textX <= bbox.x + bbox.width + 50 &&
-                                    textY >= bbox.y - 50 && textY <= bbox.y + bbox.height + 50) {
-                                    const centerX = bbox.x + bbox.width / 2;
-                                    const centerY = bbox.y + bbox.height / 2;
-                                    const dist = Math.sqrt((textX - centerX) ** 2 + (textY - centerY) ** 2);
-                                    if (dist < closestDist) {
-                                        closestDist = dist;
-                                        closestPath = path;
-                                    }
-                                }
-                            });
-
-                            if (closestPath) {
-                                const response = ayeData[countyName];
-                                closestPath.style.fill = colors[response];
-                                closestPath.style.stroke = '#333';
-                                closestPath.style.strokeWidth = '0.5';
-                                coloredPaths.add(closestPath);
-                            }
-                        }
-                    }
-                });
-
-                // Hide non-Ireland elements (Scotland coast, etc)
-                svg.querySelectorAll('path').forEach(path => {
-                    const title = path.querySelector('title');
-                    if (title) {
-                        const titleText = title.textContent;
+                        // Hide non-Ireland elements
                         if (titleText.includes('Kintyre') ||
                             titleText.includes('Wigtownshire') ||
                             titleText.includes('Rathlin')) {
@@ -299,14 +203,23 @@
                     }
                 });
 
-                // Style the water/background
-                svg.querySelectorAll('rect').forEach(rect => {
-                    if (rect.getAttribute('fill') === '#C6ECFF') {
-                        rect.style.fill = '#C6ECFF';
-                    }
-                });
-            })
-            .catch(err => console.error('Error loading SVG:', err));
+                // Output the final SVG
+                const serializer = new XMLSerializer();
+                const svgString = serializer.serializeToString(svg);
+
+                // Display it
+                document.getElementById('output').innerHTML = svgString;
+
+                // Create download link
+                const blob = new Blob([svgString], { type: 'image/svg+xml' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'aye_map.svg';
+                link.textContent = 'Download SVG';
+                link.style.cssText = 'position:fixed;top:10px;right:10px;padding:10px 20px;background:#2ecc71;color:white;text-decoration:none;border-radius:5px;font-family:Work Sans, sans-serif;';
+                document.body.appendChild(link);
+            });
     </script>
 </body>
 </html>
