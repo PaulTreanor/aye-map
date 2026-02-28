@@ -2,6 +2,8 @@
 
 Interactive map showing "Aye" usage across Irish counties, based on r/ireland data.
 
+![aye map](./aye-map.svg)
+
 ## Quick Start
 
 ```bash
